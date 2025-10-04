@@ -242,6 +242,9 @@ type Config struct {
 	// PreferIPv6 tells the proxy to prefer IPv6 addresses when bootstrapping
 	// upstreams that use hostnames.
 	PreferIPv6 bool
+
+	// StripECH makes proxy to strip Encrypted ClientHello (ECH) data from DNS HTTPS records.
+	StripECH bool
 }
 
 // validateConfig verifies that the supplied configuration is valid and returns

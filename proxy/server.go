@@ -125,10 +125,37 @@ func (p *Proxy) handleDNSRequest(d *DNSContext) (err error) {
 		}
 	}
 
+	res := p.postprocessResponse(d)
+	if res != nil {
+		d.Res = res
+	}
+
 	p.logDNSMessage(d.Res)
 	p.respond(d)
 
 	return err
+}
+
+// postprocessResponse change response and returns changed response or nil
+// if the response is not changed.
+func (p *Proxy) postprocessResponse(d *DNSContext) (resp *dns.Msg) {
+	switch {
+	case p.StripECH && len(d.Res.Answer) > 0 && d.Res.Answer[0].Header().Rrtype == dns.TypeHTTPS:
+		var xs []dns.SVCBKeyValue
+
+		for _, val := range d.Res.Answer[0].(*dns.HTTPS).Value {
+			if val.Key() != dns.SVCB_ECHCONFIG {
+				xs = append(xs, val)
+			} else {
+				p.logger.Debug("strip ECH from HTTPS", "ech", val.String())
+			}
+		}
+		d.Res.Answer[0].(*dns.HTTPS).Value = xs
+
+		return nil // p.messages.NewMsgNOTIMPLEMENTED(d.Req)
+	default:
+		return nil
+	}
 }
 
 // validateRequest returns a response for invalid request or nil if the request
