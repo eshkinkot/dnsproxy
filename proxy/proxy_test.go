@@ -963,6 +963,7 @@ func TestStripECH(t *testing.T) {
 
 	r, _, err := client.Exchange(request, addr.String())
 	require.NoError(t, err)
+	assert.NotNil(t, r)
 
 	// Create a DNS request with known ECH
 	request = (&dns.Msg{
