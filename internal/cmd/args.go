@@ -65,6 +65,7 @@ const (
 	pendingRequestsEnabledIdx
 	dns64Idx
 	usePrivateRDNSIdx
+	stripEchIdx
 )
 
 // commandLineOption contains information about a command-line option: its long
@@ -391,6 +392,12 @@ var commandLineOptions = []*commandLineOption{
 		short:     "",
 		valueType: "",
 	},
+	stripEchIdx: {
+		description: "If specified, strip Encrypted ClientHello (ECH) data from DNS HTTPS records.",
+		long:        "strip-ech",
+		short:       "",
+		valueType:   "",
+	},
 }
 
 // parseCmdLineOptions parses the command-line options.  conf must not be nil.
@@ -448,6 +455,7 @@ func parseCmdLineOptions(conf *configuration) (err error) {
 		pendingRequestsEnabledIdx: &conf.PendingRequestsEnabled,
 		dns64Idx:                  &conf.DNS64,
 		usePrivateRDNSIdx:         &conf.UsePrivateRDNS,
+		stripEchIdx:               &conf.StripECH,
 	} {
 		addOption(flags, fieldPtr, commandLineOptions[i])
 	}

@@ -192,6 +192,9 @@ type configuration struct {
 	// lookups of private addresses, including the requests for authority
 	// records, such as SOA and NS.
 	UsePrivateRDNS bool `yaml:"use-private-rdns"`
+
+	// StripECH makes the server to strip Encrypted ClientHello (ECH) data from DNS HTTPS records.
+	StripECH bool `yaml:"strip-ech"`
 }
 
 // parseConfig returns options parsed from the command args or config file.  If
